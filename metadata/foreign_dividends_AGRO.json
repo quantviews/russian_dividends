@@ -1,0 +1,849 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-12-02T16:27:03.733906+00:00",
+  "basis_review": {
+    "ticker": "AGRO",
+    "isin": "US7496552057",
+    "price_unit": "RUB per GDR",
+    "dividend_unit": "RUB per GDR",
+    "gdrs_per_old_share": "5",
+    "dividend_normalization_factor": "1",
+    "share_distribution_ratio": "7.0135",
+    "distributed_ticker": "RAGR",
+    "distributed_isin": "RU000A0JQUZ6",
+    "automatic_rename": false,
+    "note": "Distribution of a different issuer's shares is not a split of the historical AGRO GDR series.",
+    "sources": [
+      {
+        "path": "artifacts/agro-20261202/evidence/distribution-octan.html",
+        "url": "https://octan.ru/deponews/2024/12/04/I04C9104/",
+        "sha256": "4dc5c9c6eb422944cd13dd39987dce7626cea95ce3dba0d43f4c95a0aae9c641"
+      },
+      {
+        "path": "artifacts/agro-20261202/evidence/distribution.html",
+        "url": "https://www.rusagrogroup.ru/ru/investoram/raspredelenie-akcii/",
+        "sha256": "d8060499edb35dfa64155eb9c3bffe7e34c48d1fbb871eb2a2c2d82628481afe"
+      },
+      {
+        "path": "artifacts/agro-20261202/evidence/moex-AGRO.json",
+        "url": "https://iss.moex.com/iss/securities/AGRO.json",
+        "sha256": "abab2a968fca0c9c6839db7404038bd6398c34d8aec3b2f57c4719a2f7fa0666"
+      },
+      {
+        "path": "artifacts/agro-20261202/evidence/moex-RAGR.json",
+        "url": "https://iss.moex.com/iss/securities/RAGR.json",
+        "sha256": "427401cf316feb21694b8f52a5efaca456129bb0c415c14f72aebed92481e588"
+      },
+      {
+        "path": "artifacts/agro-20261202/evidence/ragr-history.pdf",
+        "url": "https://www.rusagrogroup.ru/fileadmin/files/reports/ru/pdf/Istorija_dividendnykh_vyplat_PAO_Gruppa_Rusagro_2026.pdf",
+        "sha256": "ebc50a15899371f2f2995ea1d7060ace9d46826fab9deae2ec30185f4747fee7"
+      }
+    ]
+  },
+  "entries": [
+    {
+      "ticker": "AGRO",
+      "isin": "US7496552057",
+      "security_type": "depositary_receipt",
+      "closing_date": "2014-05-26",
+      "year": 2013,
+      "period_type": "full year",
+      "original_currency": "USD",
+      "original_amount": "0.24",
+      "accepted_raw_amounts": [
+        "0.24"
+      ],
+      "accepted_raw_dates": [],
+      "dividend_value": "8.235336",
+      "output_currency": "RUB",
+      "fx_policy": "CBR_record_date",
+      "rate": "34.3139",
+      "rate_date": "2014-05-24",
+      "rate_url": "https://www.cbr.ru/scripts/XML_daily.asp?date_req=26/05/2014",
+      "rate_path": "metadata/fx/cbr-2014-05-26.xml",
+      "rate_sha256": "a320ca199121993f94e33c4ecfe2ef0665e09e2f41f86c14d507fce6714c92d9",
+      "amount_basis": "original_per_gdr",
+      "gdrs_per_share": "5",
+      "normalization_factor": "1",
+      "reviewed_at": "2026-12-02",
+      "basis_sources": [
+        {
+          "path": "artifacts/agro-20261202/evidence/moex-AGRO.json",
+          "url": "https://iss.moex.com/iss/securities/AGRO.json",
+          "sha256": "abab2a968fca0c9c6839db7404038bd6398c34d8aec3b2f57c4719a2f7fa0666"
+        },
+        {
+          "path": "artifacts/agro-20261202/evidence/2021-egm.pdf",
+          "url": "https://www.rusagrogroup.ru/fileadmin/files/corporate_documents/shareholders_meeting/10.09.2021_RAP_EGM_Minutes.pdf",
+          "sha256": "19ec12dba7b6b761c715d8553d527dbb3b79497001e383214cadcd7342d65f12"
+        }
+      ],
+      "sources": [
+        {
+          "path": "artifacts/agro-20261202/evidence/article-172.html",
+          "url": "https://www.rusagrogroup.ru/en/investors/news-events/press-releases/single-view/article/172/",
+          "sha256": "c4956a85be7a967c5a8a7f34d00405770bbc7b36f8169641487c0c77425602eb"
+        },
+        {
+          "path": "artifacts/agro-20261202/evidence/2016.pdf",
+          "url": "https://www.rusagrogroup.ru/fileadmin/files/reports/en/pdf/ROSAGRO_AR16_web_ENG.pdf",
+          "sha256": "417c5695a81ff154b55fc2d45133a5bbc2ec205b0def237226aaa5aa742a1645"
+        }
+      ]
+    },
+    {
+      "ticker": "AGRO",
+      "isin": "US7496552057",
+      "security_type": "depositary_receipt",
+      "closing_date": "2014-10-03",
+      "year": 2014,
+      "period_type": "half year",
+      "original_currency": "USD",
+      "original_amount": "0.46",
+      "accepted_raw_amounts": [
+        "0.46"
+      ],
+      "accepted_raw_dates": [
+        "2014-10-01"
+      ],
+      "dividend_value": "18.191804",
+      "output_currency": "RUB",
+      "fx_policy": "CBR_record_date",
+      "rate": "39.5474",
+      "rate_date": "2014-10-03",
+      "rate_url": "https://www.cbr.ru/scripts/XML_daily.asp?date_req=03/10/2014",
+      "rate_path": "metadata/fx/cbr-2014-10-03.xml",
+      "rate_sha256": "bc967871b0d0151652af26e91a5efdbf8c7c6db874ba9818a08ac9186a7cb5a9",
+      "amount_basis": "original_per_gdr",
+      "gdrs_per_share": "5",
+      "normalization_factor": "1",
+      "reviewed_at": "2026-12-02",
+      "basis_sources": [
+        {
+          "path": "artifacts/agro-20261202/evidence/moex-AGRO.json",
+          "url": "https://iss.moex.com/iss/securities/AGRO.json",
+          "sha256": "abab2a968fca0c9c6839db7404038bd6398c34d8aec3b2f57c4719a2f7fa0666"
+        },
+        {
+          "path": "artifacts/agro-20261202/evidence/2021-egm.pdf",
+          "url": "https://www.rusagrogroup.ru/fileadmin/files/corporate_documents/shareholders_meeting/10.09.2021_RAP_EGM_Minutes.pdf",
+          "sha256": "19ec12dba7b6b761c715d8553d527dbb3b79497001e383214cadcd7342d65f12"
+        }
+      ],
+      "sources": [
+        {
+          "path": "artifacts/agro-20261202/evidence/article-189.html",
+          "url": "https://www.rusagrogroup.ru/en/investors/news-events/press-releases/single-view/article/189/",
+          "sha256": "e723a9769d0f7124953086774d14494b65b5de55def70d7aef5fe0ee7f5ed2a6"
+        },
+        {
+          "path": "artifacts/agro-20261202/evidence/2016.pdf",
+          "url": "https://www.rusagrogroup.ru/fileadmin/files/reports/en/pdf/ROSAGRO_AR16_web_ENG.pdf",
+          "sha256": "417c5695a81ff154b55fc2d45133a5bbc2ec205b0def237226aaa5aa742a1645"
+        }
+      ]
+    },
+    {
+      "ticker": "AGRO",
+      "isin": "US7496552057",
+      "security_type": "depositary_receipt",
+      "closing_date": "2015-05-22",
+      "year": 2014,
+      "period_type": "full year",
+      "original_currency": "USD",
+      "original_amount": "0.47",
+      "accepted_raw_amounts": [
+        "0.47"
+      ],
+      "accepted_raw_dates": [],
+      "dividend_value": "23.462588",
+      "output_currency": "RUB",
+      "fx_policy": "CBR_record_date",
+      "rate": "49.9204",
+      "rate_date": "2015-05-22",
+      "rate_url": "https://www.cbr.ru/scripts/XML_daily.asp?date_req=22/05/2015",
+      "rate_path": "metadata/fx/cbr-2015-05-22.xml",
+      "rate_sha256": "022ddee1b0ed077c54be599e26ab9989473e5756ff1bd913c19251aae7b90b38",
+      "amount_basis": "original_per_gdr",
+      "gdrs_per_share": "5",
+      "normalization_factor": "1",
+      "reviewed_at": "2026-12-02",
+      "basis_sources": [
+        {
+          "path": "artifacts/agro-20261202/evidence/moex-AGRO.json",
+          "url": "https://iss.moex.com/iss/securities/AGRO.json",
+          "sha256": "abab2a968fca0c9c6839db7404038bd6398c34d8aec3b2f57c4719a2f7fa0666"
+        },
+        {
+          "path": "artifacts/agro-20261202/evidence/2021-egm.pdf",
+          "url": "https://www.rusagrogroup.ru/fileadmin/files/corporate_documents/shareholders_meeting/10.09.2021_RAP_EGM_Minutes.pdf",
+          "sha256": "19ec12dba7b6b761c715d8553d527dbb3b79497001e383214cadcd7342d65f12"
+        }
+      ],
+      "sources": [
+        {
+          "path": "artifacts/agro-20261202/evidence/article-283.html",
+          "url": "https://www.rusagrogroup.ru/en/investors/news-events/press-releases/single-view/article/283/",
+          "sha256": "7bf8d6bf3d1f9e4632171183c1133db48c85dcf447624d638a92edc213280f3c"
+        },
+        {
+          "path": "artifacts/agro-20261202/evidence/2016.pdf",
+          "url": "https://www.rusagrogroup.ru/fileadmin/files/reports/en/pdf/ROSAGRO_AR16_web_ENG.pdf",
+          "sha256": "417c5695a81ff154b55fc2d45133a5bbc2ec205b0def237226aaa5aa742a1645"
+        }
+      ]
+    },
+    {
+      "ticker": "AGRO",
+      "isin": "US7496552057",
+      "security_type": "depositary_receipt",
+      "closing_date": "2015-10-02",
+      "year": 2015,
+      "period_type": "half year",
+      "original_currency": "USD",
+      "original_amount": "0.23",
+      "accepted_raw_amounts": [
+        "0.23"
+      ],
+      "accepted_raw_dates": [],
+      "dividend_value": "14.957728",
+      "output_currency": "RUB",
+      "fx_policy": "CBR_record_date",
+      "rate": "65.0336",
+      "rate_date": "2015-10-02",
+      "rate_url": "https://www.cbr.ru/scripts/XML_daily.asp?date_req=02/10/2015",
+      "rate_path": "metadata/fx/cbr-2015-10-02.xml",
+      "rate_sha256": "6adc1842d698fdc32b4e36dd472c65cd52d6ab4058338d749f4786ed9789b88c",
+      "amount_basis": "original_per_gdr",
+      "gdrs_per_share": "5",
+      "normalization_factor": "1",
+      "reviewed_at": "2026-12-02",
+      "basis_sources": [
+        {
+          "path": "artifacts/agro-20261202/evidence/moex-AGRO.json",
+          "url": "https://iss.moex.com/iss/securities/AGRO.json",
+          "sha256": "abab2a968fca0c9c6839db7404038bd6398c34d8aec3b2f57c4719a2f7fa0666"
+        },
+        {
+          "path": "artifacts/agro-20261202/evidence/2021-egm.pdf",
+          "url": "https://www.rusagrogroup.ru/fileadmin/files/corporate_documents/shareholders_meeting/10.09.2021_RAP_EGM_Minutes.pdf",
+          "sha256": "19ec12dba7b6b761c715d8553d527dbb3b79497001e383214cadcd7342d65f12"
+        }
+      ],
+      "sources": [
+        {
+          "path": "artifacts/agro-20261202/evidence/article-353.html",
+          "url": "https://www.rusagrogroup.ru/en/investors/news-events/press-releases/single-view/article/353/",
+          "sha256": "0f92992297bff4098ca3f21bab80b1599928dee9c57d54873cf36d6d06f69a6e"
+        },
+        {
+          "path": "artifacts/agro-20261202/evidence/2016.pdf",
+          "url": "https://www.rusagrogroup.ru/fileadmin/files/reports/en/pdf/ROSAGRO_AR16_web_ENG.pdf",
+          "sha256": "417c5695a81ff154b55fc2d45133a5bbc2ec205b0def237226aaa5aa742a1645"
+        }
+      ]
+    },
+    {
+      "ticker": "AGRO",
+      "isin": "US7496552057",
+      "security_type": "depositary_receipt",
+      "closing_date": "2016-05-27",
+      "year": 2015,
+      "period_type": "full year",
+      "original_currency": "USD",
+      "original_amount": "0.58",
+      "accepted_raw_amounts": [
+        "0.58"
+      ],
+      "accepted_raw_dates": [],
+      "dividend_value": "37.819596",
+      "output_currency": "RUB",
+      "fx_policy": "CBR_record_date",
+      "rate": "65.2062",
+      "rate_date": "2016-05-27",
+      "rate_url": "https://www.cbr.ru/scripts/XML_daily.asp?date_req=27/05/2016",
+      "rate_path": "metadata/fx/cbr-2016-05-27.xml",
+      "rate_sha256": "83ee25b004424bfff09242af4abfd9c46ecc946c4d3f776d8f7c818b24fc3fc6",
+      "amount_basis": "original_per_gdr",
+      "gdrs_per_share": "5",
+      "normalization_factor": "1",
+      "reviewed_at": "2026-12-02",
+      "basis_sources": [
+        {
+          "path": "artifacts/agro-20261202/evidence/moex-AGRO.json",
+          "url": "https://iss.moex.com/iss/securities/AGRO.json",
+          "sha256": "abab2a968fca0c9c6839db7404038bd6398c34d8aec3b2f57c4719a2f7fa0666"
+        },
+        {
+          "path": "artifacts/agro-20261202/evidence/2021-egm.pdf",
+          "url": "https://www.rusagrogroup.ru/fileadmin/files/corporate_documents/shareholders_meeting/10.09.2021_RAP_EGM_Minutes.pdf",
+          "sha256": "19ec12dba7b6b761c715d8553d527dbb3b79497001e383214cadcd7342d65f12"
+        }
+      ],
+      "sources": [
+        {
+          "path": "artifacts/agro-20261202/evidence/article-501.html",
+          "url": "https://www.rusagrogroup.ru/en/investors/news-events/press-releases/single-view/article/501/",
+          "sha256": "a33fe4533f6c545a5f8ead20a568c6eb912064f0ca8d5863f128d7bab3f3e542"
+        },
+        {
+          "path": "artifacts/agro-20261202/evidence/2016.pdf",
+          "url": "https://www.rusagrogroup.ru/fileadmin/files/reports/en/pdf/ROSAGRO_AR16_web_ENG.pdf",
+          "sha256": "417c5695a81ff154b55fc2d45133a5bbc2ec205b0def237226aaa5aa742a1645"
+        }
+      ]
+    },
+    {
+      "ticker": "AGRO",
+      "isin": "US7496552057",
+      "security_type": "depositary_receipt",
+      "closing_date": "2016-09-23",
+      "year": 2016,
+      "period_type": "half year",
+      "original_currency": "USD",
+      "original_amount": "0.23",
+      "accepted_raw_amounts": [
+        "0.23"
+      ],
+      "accepted_raw_dates": [],
+      "dividend_value": "14.672666",
+      "output_currency": "RUB",
+      "fx_policy": "CBR_record_date",
+      "rate": "63.7942",
+      "rate_date": "2016-09-23",
+      "rate_url": "https://www.cbr.ru/scripts/XML_daily.asp?date_req=23/09/2016",
+      "rate_path": "metadata/fx/cbr-2016-09-23.xml",
+      "rate_sha256": "0a2d96e4d2c25007d0168992f8991ca2eb397aa57a25f5a5f3dab4bfdd4ff111",
+      "amount_basis": "original_per_gdr",
+      "gdrs_per_share": "5",
+      "normalization_factor": "1",
+      "reviewed_at": "2026-12-02",
+      "basis_sources": [
+        {
+          "path": "artifacts/agro-20261202/evidence/moex-AGRO.json",
+          "url": "https://iss.moex.com/iss/securities/AGRO.json",
+          "sha256": "abab2a968fca0c9c6839db7404038bd6398c34d8aec3b2f57c4719a2f7fa0666"
+        },
+        {
+          "path": "artifacts/agro-20261202/evidence/2021-egm.pdf",
+          "url": "https://www.rusagrogroup.ru/fileadmin/files/corporate_documents/shareholders_meeting/10.09.2021_RAP_EGM_Minutes.pdf",
+          "sha256": "19ec12dba7b6b761c715d8553d527dbb3b79497001e383214cadcd7342d65f12"
+        }
+      ],
+      "sources": [
+        {
+          "path": "artifacts/agro-20261202/evidence/article-555.html",
+          "url": "https://www.rusagrogroup.ru/en/investors/news-events/press-releases/single-view/article/555/",
+          "sha256": "a8617db4ef5f51902616964a1939809f23694549e827595efda608730f91c51f"
+        },
+        {
+          "path": "artifacts/agro-20261202/evidence/2016.pdf",
+          "url": "https://www.rusagrogroup.ru/fileadmin/files/reports/en/pdf/ROSAGRO_AR16_web_ENG.pdf",
+          "sha256": "417c5695a81ff154b55fc2d45133a5bbc2ec205b0def237226aaa5aa742a1645"
+        }
+      ]
+    },
+    {
+      "ticker": "AGRO",
+      "isin": "US7496552057",
+      "security_type": "depositary_receipt",
+      "closing_date": "2017-04-13",
+      "year": 2016,
+      "period_type": "full year",
+      "original_currency": "USD",
+      "original_amount": "0.58",
+      "accepted_raw_amounts": [
+        "0.58"
+      ],
+      "accepted_raw_dates": [],
+      "dividend_value": "32.918248",
+      "output_currency": "RUB",
+      "fx_policy": "CBR_record_date",
+      "rate": "56.7556",
+      "rate_date": "2017-04-13",
+      "rate_url": "https://www.cbr.ru/scripts/XML_daily.asp?date_req=13/04/2017",
+      "rate_path": "metadata/fx/cbr-2017-04-13.xml",
+      "rate_sha256": "d62493bc0efd459969dd9c6f478b43ba55f5f3ef86abcefb1a4402488daff000",
+      "amount_basis": "original_per_gdr",
+      "gdrs_per_share": "5",
+      "normalization_factor": "1",
+      "reviewed_at": "2026-12-02",
+      "basis_sources": [
+        {
+          "path": "artifacts/agro-20261202/evidence/moex-AGRO.json",
+          "url": "https://iss.moex.com/iss/securities/AGRO.json",
+          "sha256": "abab2a968fca0c9c6839db7404038bd6398c34d8aec3b2f57c4719a2f7fa0666"
+        },
+        {
+          "path": "artifacts/agro-20261202/evidence/2021-egm.pdf",
+          "url": "https://www.rusagrogroup.ru/fileadmin/files/corporate_documents/shareholders_meeting/10.09.2021_RAP_EGM_Minutes.pdf",
+          "sha256": "19ec12dba7b6b761c715d8553d527dbb3b79497001e383214cadcd7342d65f12"
+        }
+      ],
+      "sources": [
+        {
+          "path": "artifacts/agro-20261202/evidence/article-657.html",
+          "url": "https://www.rusagrogroup.ru/en/investors/news-events/press-releases/single-view/article/657/",
+          "sha256": "58612326a86dde89b2135b765f650495b1e6e6d4773c65f82ab104ff50911c67"
+        },
+        {
+          "path": "artifacts/agro-20261202/evidence/2016.pdf",
+          "url": "https://www.rusagrogroup.ru/fileadmin/files/reports/en/pdf/ROSAGRO_AR16_web_ENG.pdf",
+          "sha256": "417c5695a81ff154b55fc2d45133a5bbc2ec205b0def237226aaa5aa742a1645"
+        }
+      ]
+    },
+    {
+      "ticker": "AGRO",
+      "isin": "US7496552057",
+      "security_type": "depositary_receipt",
+      "closing_date": "2017-09-14",
+      "year": 2017,
+      "period_type": "half year",
+      "original_currency": "USD",
+      "original_amount": "0.23",
+      "accepted_raw_amounts": [
+        "0.23"
+      ],
+      "accepted_raw_dates": [],
+      "dividend_value": "13.263617",
+      "output_currency": "RUB",
+      "fx_policy": "CBR_record_date",
+      "rate": "57.6679",
+      "rate_date": "2017-09-14",
+      "rate_url": "https://www.cbr.ru/scripts/XML_daily.asp?date_req=14/09/2017",
+      "rate_path": "metadata/fx/cbr-2017-09-14.xml",
+      "rate_sha256": "1b0492fb6b5640c830d35ee419751236f4610f0d0fc60076434238f0f090f68d",
+      "amount_basis": "original_per_gdr",
+      "gdrs_per_share": "5",
+      "normalization_factor": "1",
+      "reviewed_at": "2026-12-02",
+      "basis_sources": [
+        {
+          "path": "artifacts/agro-20261202/evidence/moex-AGRO.json",
+          "url": "https://iss.moex.com/iss/securities/AGRO.json",
+          "sha256": "abab2a968fca0c9c6839db7404038bd6398c34d8aec3b2f57c4719a2f7fa0666"
+        },
+        {
+          "path": "artifacts/agro-20261202/evidence/2021-egm.pdf",
+          "url": "https://www.rusagrogroup.ru/fileadmin/files/corporate_documents/shareholders_meeting/10.09.2021_RAP_EGM_Minutes.pdf",
+          "sha256": "19ec12dba7b6b761c715d8553d527dbb3b79497001e383214cadcd7342d65f12"
+        }
+      ],
+      "sources": [
+        {
+          "path": "artifacts/agro-20261202/evidence/2017-bod.pdf",
+          "url": "https://www.rusagrogroup.ru/fileadmin/files/corporate_documents/directors_meeting/12082017_Minutes_of_Directors__Meeting.pdf",
+          "sha256": "883da4c95cbd39599eb0bd96dd259fd96d35ba81d7f21e7bd95c580ba1b76929"
+        },
+        {
+          "path": "artifacts/agro-20261202/evidence/2023.pdf",
+          "url": "https://www.rusagrogroup.ru/fileadmin/files/reports/en/pdf/Rusagro-AR23-ENG.pdf",
+          "sha256": "4f90177463fb6dccc7cfcf183b29c8bd3c54b4d72ef9d33e93d7ad78b16c642a"
+        }
+      ]
+    },
+    {
+      "ticker": "AGRO",
+      "isin": "US7496552057",
+      "security_type": "depositary_receipt",
+      "closing_date": "2018-04-13",
+      "year": 2017,
+      "period_type": "full year",
+      "original_currency": "USD",
+      "original_amount": "0.29",
+      "accepted_raw_amounts": [
+        "0.29"
+      ],
+      "accepted_raw_dates": [],
+      "dividend_value": "17.999111",
+      "output_currency": "RUB",
+      "fx_policy": "CBR_record_date",
+      "rate": "62.0659",
+      "rate_date": "2018-04-13",
+      "rate_url": "https://www.cbr.ru/scripts/XML_daily.asp?date_req=13/04/2018",
+      "rate_path": "metadata/fx/cbr-2018-04-13.xml",
+      "rate_sha256": "a8086d40c6cd16689456c82f07e91750318285c2b0401cab4a918910fae9d651",
+      "amount_basis": "original_per_gdr",
+      "gdrs_per_share": "5",
+      "normalization_factor": "1",
+      "reviewed_at": "2026-12-02",
+      "basis_sources": [
+        {
+          "path": "artifacts/agro-20261202/evidence/moex-AGRO.json",
+          "url": "https://iss.moex.com/iss/securities/AGRO.json",
+          "sha256": "abab2a968fca0c9c6839db7404038bd6398c34d8aec3b2f57c4719a2f7fa0666"
+        },
+        {
+          "path": "artifacts/agro-20261202/evidence/2021-egm.pdf",
+          "url": "https://www.rusagrogroup.ru/fileadmin/files/corporate_documents/shareholders_meeting/10.09.2021_RAP_EGM_Minutes.pdf",
+          "sha256": "19ec12dba7b6b761c715d8553d527dbb3b79497001e383214cadcd7342d65f12"
+        }
+      ],
+      "sources": [
+        {
+          "path": "artifacts/agro-20261202/evidence/article-777.html",
+          "url": "https://www.rusagrogroup.ru/en/investors/news-events/press-releases/single-view/article/777/",
+          "sha256": "70fc0af8dbe9caefe3d992e3c5d45b9a7c6c39622e94bb23fcc0f9c0a75a5536"
+        },
+        {
+          "path": "artifacts/agro-20261202/evidence/2023.pdf",
+          "url": "https://www.rusagrogroup.ru/fileadmin/files/reports/en/pdf/Rusagro-AR23-ENG.pdf",
+          "sha256": "4f90177463fb6dccc7cfcf183b29c8bd3c54b4d72ef9d33e93d7ad78b16c642a"
+        }
+      ]
+    },
+    {
+      "ticker": "AGRO",
+      "isin": "US7496552057",
+      "security_type": "depositary_receipt",
+      "closing_date": "2018-09-14",
+      "year": 2018,
+      "period_type": "half year",
+      "original_currency": "USD",
+      "original_amount": "0.12",
+      "accepted_raw_amounts": [
+        "0.12"
+      ],
+      "accepted_raw_dates": [],
+      "dividend_value": "8.236440",
+      "output_currency": "RUB",
+      "fx_policy": "CBR_record_date",
+      "rate": "68.6370",
+      "rate_date": "2018-09-14",
+      "rate_url": "https://www.cbr.ru/scripts/XML_daily.asp?date_req=14/09/2018",
+      "rate_path": "metadata/fx/cbr-2018-09-14.xml",
+      "rate_sha256": "100b44c3bb17291588d985a5eff2a619c131a18997307761585a9bb0611e126c",
+      "amount_basis": "original_per_gdr",
+      "gdrs_per_share": "5",
+      "normalization_factor": "1",
+      "reviewed_at": "2026-12-02",
+      "basis_sources": [
+        {
+          "path": "artifacts/agro-20261202/evidence/moex-AGRO.json",
+          "url": "https://iss.moex.com/iss/securities/AGRO.json",
+          "sha256": "abab2a968fca0c9c6839db7404038bd6398c34d8aec3b2f57c4719a2f7fa0666"
+        },
+        {
+          "path": "artifacts/agro-20261202/evidence/2021-egm.pdf",
+          "url": "https://www.rusagrogroup.ru/fileadmin/files/corporate_documents/shareholders_meeting/10.09.2021_RAP_EGM_Minutes.pdf",
+          "sha256": "19ec12dba7b6b761c715d8553d527dbb3b79497001e383214cadcd7342d65f12"
+        }
+      ],
+      "sources": [
+        {
+          "path": "artifacts/agro-20261202/evidence/2018-bod.pdf",
+          "url": "https://www.rusagrogroup.ru/fileadmin/files/corporate_documents/directors_meeting/BoD_Minutes_09.08.2018.pdf",
+          "sha256": "d1da73ea927a1b64772610436ea9d945cc5488efe540cbfad1e35a352739a81b"
+        },
+        {
+          "path": "artifacts/agro-20261202/evidence/2023.pdf",
+          "url": "https://www.rusagrogroup.ru/fileadmin/files/reports/en/pdf/Rusagro-AR23-ENG.pdf",
+          "sha256": "4f90177463fb6dccc7cfcf183b29c8bd3c54b4d72ef9d33e93d7ad78b16c642a"
+        }
+      ]
+    },
+    {
+      "ticker": "AGRO",
+      "isin": "US7496552057",
+      "security_type": "depositary_receipt",
+      "closing_date": "2019-04-26",
+      "year": 2018,
+      "period_type": "full year",
+      "original_currency": "USD",
+      "original_amount": "0.39",
+      "accepted_raw_amounts": [
+        "0.39",
+        "0.41"
+      ],
+      "accepted_raw_dates": [],
+      "dividend_value": "25.224966",
+      "output_currency": "RUB",
+      "fx_policy": "CBR_record_date",
+      "rate": "64.6794",
+      "rate_date": "2019-04-26",
+      "rate_url": "https://www.cbr.ru/scripts/XML_daily.asp?date_req=26/04/2019",
+      "rate_path": "metadata/fx/cbr-2019-04-26.xml",
+      "rate_sha256": "3c87ea06c7062fc765c77e7bb118833e757d5ebf9380f8612fcbdf9b44329b55",
+      "amount_basis": "original_per_gdr",
+      "gdrs_per_share": "5",
+      "normalization_factor": "1",
+      "reviewed_at": "2026-12-02",
+      "basis_sources": [
+        {
+          "path": "artifacts/agro-20261202/evidence/moex-AGRO.json",
+          "url": "https://iss.moex.com/iss/securities/AGRO.json",
+          "sha256": "abab2a968fca0c9c6839db7404038bd6398c34d8aec3b2f57c4719a2f7fa0666"
+        },
+        {
+          "path": "artifacts/agro-20261202/evidence/2021-egm.pdf",
+          "url": "https://www.rusagrogroup.ru/fileadmin/files/corporate_documents/shareholders_meeting/10.09.2021_RAP_EGM_Minutes.pdf",
+          "sha256": "19ec12dba7b6b761c715d8553d527dbb3b79497001e383214cadcd7342d65f12"
+        }
+      ],
+      "sources": [
+        {
+          "path": "artifacts/agro-20261202/evidence/article-891.html",
+          "url": "https://www.rusagrogroup.ru/en/investors/news-events/press-releases/single-view/article/891/",
+          "sha256": "b78c04f06146572179f2aa43dc729394d910da1fd64800ed3e0aef455ada0edd"
+        },
+        {
+          "path": "artifacts/agro-20261202/evidence/2023.pdf",
+          "url": "https://www.rusagrogroup.ru/fileadmin/files/reports/en/pdf/Rusagro-AR23-ENG.pdf",
+          "sha256": "4f90177463fb6dccc7cfcf183b29c8bd3c54b4d72ef9d33e93d7ad78b16c642a"
+        }
+      ]
+    },
+    {
+      "ticker": "AGRO",
+      "isin": "US7496552057",
+      "security_type": "depositary_receipt",
+      "closing_date": "2019-09-13",
+      "year": 2019,
+      "period_type": "half year",
+      "original_currency": "USD",
+      "original_amount": "0.19",
+      "accepted_raw_amounts": [
+        "0.19"
+      ],
+      "accepted_raw_dates": [],
+      "dividend_value": "12.386271",
+      "output_currency": "RUB",
+      "fx_policy": "CBR_record_date",
+      "rate": "65.1909",
+      "rate_date": "2019-09-13",
+      "rate_url": "https://www.cbr.ru/scripts/XML_daily.asp?date_req=13/09/2019",
+      "rate_path": "metadata/fx/cbr-2019-09-13.xml",
+      "rate_sha256": "6dea4ebffe4514fda21700435afce0e01bf53bf759b2616216f7c1d9694653a5",
+      "amount_basis": "original_per_gdr",
+      "gdrs_per_share": "5",
+      "normalization_factor": "1",
+      "reviewed_at": "2026-12-02",
+      "basis_sources": [
+        {
+          "path": "artifacts/agro-20261202/evidence/moex-AGRO.json",
+          "url": "https://iss.moex.com/iss/securities/AGRO.json",
+          "sha256": "abab2a968fca0c9c6839db7404038bd6398c34d8aec3b2f57c4719a2f7fa0666"
+        },
+        {
+          "path": "artifacts/agro-20261202/evidence/2021-egm.pdf",
+          "url": "https://www.rusagrogroup.ru/fileadmin/files/corporate_documents/shareholders_meeting/10.09.2021_RAP_EGM_Minutes.pdf",
+          "sha256": "19ec12dba7b6b761c715d8553d527dbb3b79497001e383214cadcd7342d65f12"
+        }
+      ],
+      "sources": [
+        {
+          "path": "artifacts/agro-20261202/evidence/article-915.html",
+          "url": "https://www.rusagrogroup.ru/en/investors/news-events/press-releases/single-view/article/915/",
+          "sha256": "24aeace407905b0f123c270ee7d4116d72e2c207a324dad4459c6e07a9cadedd"
+        },
+        {
+          "path": "artifacts/agro-20261202/evidence/2023.pdf",
+          "url": "https://www.rusagrogroup.ru/fileadmin/files/reports/en/pdf/Rusagro-AR23-ENG.pdf",
+          "sha256": "4f90177463fb6dccc7cfcf183b29c8bd3c54b4d72ef9d33e93d7ad78b16c642a"
+        }
+      ]
+    },
+    {
+      "ticker": "AGRO",
+      "isin": "US7496552057",
+      "security_type": "depositary_receipt",
+      "closing_date": "2020-04-17",
+      "year": 2019,
+      "period_type": "full year",
+      "original_currency": "USD",
+      "original_amount": "0.32",
+      "accepted_raw_amounts": [
+        "0.32"
+      ],
+      "accepted_raw_dates": [],
+      "dividend_value": "23.907808",
+      "output_currency": "RUB",
+      "fx_policy": "CBR_record_date",
+      "rate": "74.7119",
+      "rate_date": "2020-04-17",
+      "rate_url": "https://www.cbr.ru/scripts/XML_daily.asp?date_req=17/04/2020",
+      "rate_path": "metadata/fx/cbr-2020-04-17.xml",
+      "rate_sha256": "250da582a117b2309cb5020cdf69ab2946938e7f9dfbfe31e628246ba8c6695a",
+      "amount_basis": "original_per_gdr",
+      "gdrs_per_share": "5",
+      "normalization_factor": "1",
+      "reviewed_at": "2026-12-02",
+      "basis_sources": [
+        {
+          "path": "artifacts/agro-20261202/evidence/moex-AGRO.json",
+          "url": "https://iss.moex.com/iss/securities/AGRO.json",
+          "sha256": "abab2a968fca0c9c6839db7404038bd6398c34d8aec3b2f57c4719a2f7fa0666"
+        },
+        {
+          "path": "artifacts/agro-20261202/evidence/2021-egm.pdf",
+          "url": "https://www.rusagrogroup.ru/fileadmin/files/corporate_documents/shareholders_meeting/10.09.2021_RAP_EGM_Minutes.pdf",
+          "sha256": "19ec12dba7b6b761c715d8553d527dbb3b79497001e383214cadcd7342d65f12"
+        }
+      ],
+      "sources": [
+        {
+          "path": "artifacts/agro-20261202/evidence/2019.pdf",
+          "url": "https://www.rusagrogroup.ru/fileadmin/files/reports/en/pdf/1_19AR_ENG_Rusagro.pdf",
+          "sha256": "b38f284a39c3d5d49b67f5f8b46cef4ba2037e95ce32268ca99a46cbc87c1e7d"
+        },
+        {
+          "path": "artifacts/agro-20261202/evidence/2023.pdf",
+          "url": "https://www.rusagrogroup.ru/fileadmin/files/reports/en/pdf/Rusagro-AR23-ENG.pdf",
+          "sha256": "4f90177463fb6dccc7cfcf183b29c8bd3c54b4d72ef9d33e93d7ad78b16c642a"
+        }
+      ]
+    },
+    {
+      "ticker": "AGRO",
+      "isin": "US7496552057",
+      "security_type": "depositary_receipt",
+      "closing_date": "2020-09-18",
+      "year": 2020,
+      "period_type": "half year",
+      "original_currency": "USD",
+      "original_amount": "0.19",
+      "accepted_raw_amounts": [
+        "0.19"
+      ],
+      "accepted_raw_dates": [],
+      "dividend_value": "14.286879",
+      "output_currency": "RUB",
+      "fx_policy": "CBR_record_date",
+      "rate": "75.1941",
+      "rate_date": "2020-09-18",
+      "rate_url": "https://www.cbr.ru/scripts/XML_daily.asp?date_req=18/09/2020",
+      "rate_path": "metadata/fx/cbr-2020-09-18.xml",
+      "rate_sha256": "72b31b31ba5c8ce7a86b1e9dbd89f005d0f985bf1cf3de019addbe1493eb7567",
+      "amount_basis": "original_per_gdr",
+      "gdrs_per_share": "5",
+      "normalization_factor": "1",
+      "reviewed_at": "2026-12-02",
+      "basis_sources": [
+        {
+          "path": "artifacts/agro-20261202/evidence/moex-AGRO.json",
+          "url": "https://iss.moex.com/iss/securities/AGRO.json",
+          "sha256": "abab2a968fca0c9c6839db7404038bd6398c34d8aec3b2f57c4719a2f7fa0666"
+        },
+        {
+          "path": "artifacts/agro-20261202/evidence/2021-egm.pdf",
+          "url": "https://www.rusagrogroup.ru/fileadmin/files/corporate_documents/shareholders_meeting/10.09.2021_RAP_EGM_Minutes.pdf",
+          "sha256": "19ec12dba7b6b761c715d8553d527dbb3b79497001e383214cadcd7342d65f12"
+        }
+      ],
+      "sources": [
+        {
+          "path": "artifacts/agro-20261202/evidence/article-977.html",
+          "url": "https://www.rusagrogroup.ru/en/investors/news-events/press-releases/single-view/article/977/",
+          "sha256": "b4b59992fe92cbeddc74bbc5a2aa8c50fb19b74acf279c787d134b1bee33dd1a"
+        },
+        {
+          "path": "artifacts/agro-20261202/evidence/2023.pdf",
+          "url": "https://www.rusagrogroup.ru/fileadmin/files/reports/en/pdf/Rusagro-AR23-ENG.pdf",
+          "sha256": "4f90177463fb6dccc7cfcf183b29c8bd3c54b4d72ef9d33e93d7ad78b16c642a"
+        }
+      ]
+    },
+    {
+      "ticker": "AGRO",
+      "isin": "US7496552057",
+      "security_type": "depositary_receipt",
+      "closing_date": "2021-04-16",
+      "year": 2020,
+      "period_type": "full year",
+      "original_currency": "USD",
+      "original_amount": "1.04",
+      "accepted_raw_amounts": [
+        "1.04"
+      ],
+      "accepted_raw_dates": [],
+      "dividend_value": "80.060032",
+      "output_currency": "RUB",
+      "fx_policy": "CBR_record_date",
+      "rate": "76.9808",
+      "rate_date": "2021-04-16",
+      "rate_url": "https://www.cbr.ru/scripts/XML_daily.asp?date_req=16/04/2021",
+      "rate_path": "metadata/fx/cbr-2021-04-16.xml",
+      "rate_sha256": "6c6100d75669d042012cc6443d51e94cdfdc439793dcd816b609f8c7e96c37f1",
+      "amount_basis": "original_per_gdr",
+      "gdrs_per_share": "5",
+      "normalization_factor": "1",
+      "reviewed_at": "2026-12-02",
+      "basis_sources": [
+        {
+          "path": "artifacts/agro-20261202/evidence/moex-AGRO.json",
+          "url": "https://iss.moex.com/iss/securities/AGRO.json",
+          "sha256": "abab2a968fca0c9c6839db7404038bd6398c34d8aec3b2f57c4719a2f7fa0666"
+        },
+        {
+          "path": "artifacts/agro-20261202/evidence/2021-egm.pdf",
+          "url": "https://www.rusagrogroup.ru/fileadmin/files/corporate_documents/shareholders_meeting/10.09.2021_RAP_EGM_Minutes.pdf",
+          "sha256": "19ec12dba7b6b761c715d8553d527dbb3b79497001e383214cadcd7342d65f12"
+        }
+      ],
+      "sources": [
+        {
+          "path": "artifacts/agro-20261202/evidence/article-1027.html",
+          "url": "https://www.rusagrogroup.ru/en/investors/news-events/press-releases/single-view/article/1027/",
+          "sha256": "8f8ce2c9e370ca1c83a34aec5bd8ab708f3ed8c74c79203500e55f76e8ac8e16"
+        },
+        {
+          "path": "artifacts/agro-20261202/evidence/2023.pdf",
+          "url": "https://www.rusagrogroup.ru/fileadmin/files/reports/en/pdf/Rusagro-AR23-ENG.pdf",
+          "sha256": "4f90177463fb6dccc7cfcf183b29c8bd3c54b4d72ef9d33e93d7ad78b16c642a"
+        }
+      ]
+    },
+    {
+      "ticker": "AGRO",
+      "isin": "US7496552057",
+      "security_type": "depositary_receipt",
+      "closing_date": "2021-09-10",
+      "year": 2021,
+      "period_type": "half year",
+      "original_currency": "USD",
+      "original_amount": "0.89",
+      "accepted_raw_amounts": [
+        "0.89"
+      ],
+      "accepted_raw_dates": [],
+      "dividend_value": "65.084810",
+      "output_currency": "RUB",
+      "fx_policy": "CBR_record_date",
+      "rate": "73.1290",
+      "rate_date": "2021-09-10",
+      "rate_url": "https://www.cbr.ru/scripts/XML_daily.asp?date_req=10/09/2021",
+      "rate_path": "metadata/fx/cbr-2021-09-10.xml",
+      "rate_sha256": "bd6952fe85d1b78ac9af25fe0529c3845ab2dc4f97a3fa4f6372ce3ad63bc0f0",
+      "amount_basis": "original_per_gdr",
+      "gdrs_per_share": "5",
+      "normalization_factor": "1",
+      "reviewed_at": "2026-12-02",
+      "basis_sources": [
+        {
+          "path": "artifacts/agro-20261202/evidence/moex-AGRO.json",
+          "url": "https://iss.moex.com/iss/securities/AGRO.json",
+          "sha256": "abab2a968fca0c9c6839db7404038bd6398c34d8aec3b2f57c4719a2f7fa0666"
+        },
+        {
+          "path": "artifacts/agro-20261202/evidence/2021-egm.pdf",
+          "url": "https://www.rusagrogroup.ru/fileadmin/files/corporate_documents/shareholders_meeting/10.09.2021_RAP_EGM_Minutes.pdf",
+          "sha256": "19ec12dba7b6b761c715d8553d527dbb3b79497001e383214cadcd7342d65f12"
+        }
+      ],
+      "sources": [
+        {
+          "path": "artifacts/agro-20261202/evidence/2021-egm.pdf",
+          "url": "https://www.rusagrogroup.ru/fileadmin/files/corporate_documents/shareholders_meeting/10.09.2021_RAP_EGM_Minutes.pdf",
+          "sha256": "19ec12dba7b6b761c715d8553d527dbb3b79497001e383214cadcd7342d65f12"
+        },
+        {
+          "path": "artifacts/agro-20261202/evidence/2023.pdf",
+          "url": "https://www.rusagrogroup.ru/fileadmin/files/reports/en/pdf/Rusagro-AR23-ENG.pdf",
+          "sha256": "4f90177463fb6dccc7cfcf183b29c8bd3c54b4d72ef9d33e93d7ad78b16c642a"
+        }
+      ]
+    }
+  ]
+}

@@ -24,6 +24,14 @@ def normalize_foreign(frame, ticker, path=FOREIGN_PATH):
     registry = json.loads(Path(path).read_text(encoding="utf-8"))
     if registry["schema_version"] != 1:
         raise ValueError("Unsupported foreign dividend schema")
+    # Separate reviewed registries keep previously accepted issuers immutable.
+    if Path(path) == FOREIGN_PATH and ticker.isalnum():
+        extra_path = FOREIGN_PATH.with_name(f"foreign_dividends_{ticker}.json")
+        if extra_path.exists():
+            extra = json.loads(extra_path.read_text(encoding="utf-8"))
+            if extra["schema_version"] != 1 or any(r["ticker"] != ticker for r in extra["entries"]):
+                raise ValueError("Invalid issuer foreign dividend registry")
+            registry["entries"].extend(extra["entries"])
     entries = [r for r in registry["entries"] if r["ticker"] == ticker]
     if not entries:
         if "currency" in frame.columns and frame.filter(pl.col("currency") != "RUB").height:
@@ -31,11 +39,23 @@ def normalize_foreign(frame, ticker, path=FOREIGN_PATH):
         return frame.drop("currency") if "currency" in frame.columns else frame
     rows = frame.to_dicts()
     seen = set()
+    claimed_dates = set()
     for entry in entries:
         record = entry["closing_date"]
         if record in seen:
             raise ValueError("Duplicate foreign dividend date")
         seen.add(record)
+        dates = {record, *entry.get("accepted_raw_dates", [])}
+        if claimed_dates & dates:
+            raise ValueError("Overlapping foreign dividend date aliases")
+        claimed_dates.update(dates)
+        if entry.get("security_type") == "depositary_receipt" and entry.get("amount_basis") != "original_per_gdr":
+            raise ValueError("Unverified GDR amount basis")
+        if entry.get("amount_basis") == "original_per_gdr":
+            if (entry.get("normalization_factor") != "1" or not entry.get("isin")
+                    or Decimal(entry.get("gdrs_per_share", "0")) <= 0
+                    or not entry.get("basis_sources")):
+                raise ValueError("Unverified GDR amount basis")
         rate_file = Path(path).parent.parent / entry["rate_path"]
         content = rate_file.read_bytes()
         if hashlib.sha256(content).hexdigest() != entry["rate_sha256"]:
@@ -52,7 +72,7 @@ def normalize_foreign(frame, ticker, path=FOREIGN_PATH):
                 or effective.isoformat() != entry["rate_date"]
                 or not 0 <= (date.fromisoformat(record) - effective).days <= 10):
             raise ValueError("Invalid foreign dividend conversion")
-        matching = [r for r in rows if r["closing_date"] == record]
+        matching = [r for r in rows if r["closing_date"] in dates]
         if len(matching) > 1:
             raise ValueError(f"{ticker}: duplicate dividend at {record}")
         accepted = {Decimal(v) for v in entry["accepted_raw_amounts"]}
@@ -62,7 +82,7 @@ def normalize_foreign(frame, ticker, path=FOREIGN_PATH):
             if not ((currency in (None, entry["original_currency"]) and value in accepted)
                     or (currency in (None, "RUB") and value == rubles)):
                 raise ValueError(f"{ticker}: unreviewed amount/currency at {record}")
-        rows = [r for r in rows if r["closing_date"] != record]
+        rows = [r for r in rows if r["closing_date"] not in dates]
         rows.append({**{k: entry[k] for k in KEY}, "dividend_value": float(rubles), "currency": "RUB"})
     if any(r.get("currency", "RUB") != "RUB" or (
             r["closing_date"] not in seen and r["dividend_value"] > 0 and r.get("currency") != "RUB") for r in rows):
