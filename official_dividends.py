@@ -5,11 +5,71 @@ import json
 import hashlib
 from io import BytesIO
 from pathlib import Path
+import xml.etree.ElementTree as ET
+from datetime import datetime
 
 import polars as pl
 
 SUPPLEMENTS_PATH = Path(__file__).resolve().parent / "metadata/official_dividends.json"
 KEY = ["closing_date", "year", "period_type"]
+FOREIGN_PATH = SUPPLEMENTS_PATH.with_name("foreign_dividends.json")
+
+
+def normalize_foreign(frame, ticker, path=FOREIGN_PATH):
+    """Project reviewed foreign dividends to gross RUB; never mutate source amounts.
+
+    Legacy currency-less rows are accepted only at reviewed dates and amounts.
+    A fresh foreign payment needs review instead of silently becoming rubles.
+    """
+    registry = json.loads(Path(path).read_text(encoding="utf-8"))
+    if registry["schema_version"] != 1:
+        raise ValueError("Unsupported foreign dividend schema")
+    entries = [r for r in registry["entries"] if r["ticker"] == ticker]
+    if not entries:
+        if "currency" in frame.columns and frame.filter(pl.col("currency") != "RUB").height:
+            raise ValueError(f"{ticker}: unreviewed foreign dividends")
+        return frame.drop("currency") if "currency" in frame.columns else frame
+    rows = frame.to_dicts()
+    seen = set()
+    for entry in entries:
+        record = entry["closing_date"]
+        if record in seen:
+            raise ValueError("Duplicate foreign dividend date")
+        seen.add(record)
+        rate_file = Path(path).parent.parent / entry["rate_path"]
+        content = rate_file.read_bytes()
+        if hashlib.sha256(content).hexdigest() != entry["rate_sha256"]:
+            raise ValueError("CBR evidence hash mismatch")
+        tree = ET.fromstring(content)
+        effective = datetime.strptime(tree.attrib["Date"], "%d.%m.%Y").date()
+        ccy = next(v for v in tree if v.findtext("CharCode") == entry["original_currency"])
+        rate = Decimal(ccy.findtext("Value").replace(",", ".")) / Decimal(ccy.findtext("Nominal"))
+        amount = Decimal(entry["original_amount"])
+        rubles = Decimal(entry["dividend_value"])
+        if (entry["fx_policy"] != "CBR_record_date" or entry["output_currency"] != "RUB"
+                or not amount.is_finite() or amount <= 0 or rate <= 0
+                or rate != Decimal(entry["rate"]) or amount * rate != rubles
+                or effective.isoformat() != entry["rate_date"]
+                or not 0 <= (date.fromisoformat(record) - effective).days <= 10):
+            raise ValueError("Invalid foreign dividend conversion")
+        matching = [r for r in rows if r["closing_date"] == record]
+        if len(matching) > 1:
+            raise ValueError(f"{ticker}: duplicate dividend at {record}")
+        accepted = {Decimal(v) for v in entry["accepted_raw_amounts"]}
+        for old in matching:
+            value = Decimal(str(old["dividend_value"]))
+            currency = old.get("currency")
+            if not ((currency in (None, entry["original_currency"]) and value in accepted)
+                    or (currency in (None, "RUB") and value == rubles)):
+                raise ValueError(f"{ticker}: unreviewed amount/currency at {record}")
+        rows = [r for r in rows if r["closing_date"] != record]
+        rows.append({**{k: entry[k] for k in KEY}, "dividend_value": float(rubles), "currency": "RUB"})
+    if any(r.get("currency", "RUB") != "RUB" or (
+            r["closing_date"] not in seen and r["dividend_value"] > 0 and r.get("currency") != "RUB") for r in rows):
+        raise ValueError(f"{ticker}: unreviewed foreign dividend date")
+    schema = {k: v for k, v in frame.schema.items() if k != "currency"}
+    return pl.DataFrame([{k: r[k] for k in schema} for r in rows], schema=schema).sort(
+        ["closing_date", "year"], descending=True, nulls_last=True, maintain_order=True)
 
 
 def merge_official(frame, ticker, path=SUPPLEMENTS_PATH):

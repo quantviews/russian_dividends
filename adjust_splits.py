@@ -13,11 +13,12 @@ from __future__ import annotations
 
 import json
 import os
+from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
 import polars as pl
 from datetime import date
-from official_dividends import merge_official, SUPPLEMENTS_PATH
+from official_dividends import merge_official, normalize_foreign, SUPPLEMENTS_PATH
 
 RAW_DIR = "data/raw"
 OUT_DIR = "data"
@@ -103,6 +104,7 @@ def process_file(
 ) -> Tuple[bool, List[dict], List[dict]]:
     df_raw = pl.read_csv(raw_path, schema_overrides={"closing_date": pl.String, "year": pl.Int64, "dividend_value": pl.Float64})
     df_raw = normalize_value_column(df_raw)
+    df_raw = normalize_foreign(df_raw, ticker)
     df_raw = merge_official(df_raw, ticker, supplements_path)
 
     raw_anomalies = detect_jumps(df_raw, ticker)
@@ -110,7 +112,10 @@ def process_file(
     df_adj = adjust_dataframe(df_raw, splits)
 
     os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
-    df_adj.write_csv(out_path)
+    # Preserve the existing file's newline convention during a full rebuild.
+    existing = Path(out_path).read_bytes() if Path(out_path).exists() else b""
+    terminator = "\r\n" if b"\r\n" in existing else "\n"
+    df_adj.write_csv(out_path, line_terminator=terminator)
 
     adj_anomalies = detect_jumps(df_adj, ticker)
     return bool(splits), raw_anomalies, adj_anomalies

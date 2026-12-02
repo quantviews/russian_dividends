@@ -5,10 +5,10 @@
 - Даты закрытия реестра
 - Год, за который выплачивается дивиденд
 - Тип периода (полный год или несколько месяцев)
-- Размер дивиденда в рублях (0.0 если дивиденды не выплачиваются)
+- Исходный размер и валюта дивиденда (0.0 если дивиденды не выплачиваются)
 
 Сырые результаты (как на сайте) сохраняются в data/raw/.
-Скорректированные на сплиты значения — см. adjust_splits.py → data/.
+Пересчёт проверенных валютных выплат и сплитов — adjust_splits.py → data/.
 """
 
 import requests
@@ -42,6 +42,15 @@ def parse_russian_date(date_str: str) -> Optional[datetime]:
 
 
 def _save_raw_csv(df: pd.DataFrame, filename: str, output_dir: str) -> None:
+    # Validate foreign units before replacing the last usable source snapshot.
+    if "currency" in df.columns and (df["currency"] != "RUB").any():
+        import polars as pl
+        from official_dividends import normalize_foreign
+        records = df.to_dict("records")
+        for row in records:
+            value = row["closing_date"]
+            row["closing_date"] = None if pd.isna(value) else pd.Timestamp(value).date().isoformat()
+        normalize_foreign(pl.DataFrame(records), filename.removesuffix(".csv"))
     os.makedirs(output_dir, exist_ok=True)
     df.to_csv(os.path.join(output_dir, filename), index=False)
 
@@ -49,12 +58,20 @@ def _save_raw_csv(df: pd.DataFrame, filename: str, output_dir: str) -> None:
 def _parse_dividend_amount(text: str) -> Optional[float]:
     if "РЕШЕНИЕ ДИВИДЕНДЫ НЕ ВЫПЛАЧИВАТЬ" in text:
         return 0.0
-    match = re.search(r"(\d{1,3}(?:\s\d{3})*(?:,\d+)?)\s*руб\.", text)
+    match = re.search(r"(\d{1,3}(?:\s\d{3})*(?:[,.]\d+)?)\s*руб\.", text)
     if not match:
-        match = re.search(r"(\d{1,3}(?:\s\d{3})*(?:,\d+)?)", text)
+        match = re.search(r"(\d{1,3}(?:\s\d{3})*(?:[,.]\d+)?)", text)
     if not match:
         return None
     return float(match.group(1).replace(" ", "").replace(",", "."))
+
+
+def _currency(text):
+    if re.search(r"\$|\bUSD\b|доллар", text, re.I):
+        return "USD"
+    if re.search(r"€|\bEUR\b|евро", text, re.I):
+        return "EUR"
+    return "RUB"
 
 
 def _period_type(period: str) -> str:
@@ -182,6 +199,7 @@ def get_dividend_history(
                 "year": year,
                 "period_type": period_type,
                 "dividend_value": float(dividend_value),
+                "currency": _currency(dividend),
             })
 
             if has_preferred_shares and len(cells) >= 3:
@@ -193,10 +211,13 @@ def get_dividend_history(
                     "year": year,
                     "period_type": period_type,
                     "dividend_value": float(preferred_value),
+                    "currency": _currency(preferred_dividend),
                 })
 
         df = pd.DataFrame(rows)
         if not df.empty:
+            if (df["currency"] == "RUB").all():
+                df = df.drop(columns="currency")
             df = df.sort_values(
                 ["closing_date", "year"], ascending=False, na_position="last"
             )
@@ -207,6 +228,8 @@ def get_dividend_history(
 
         df_preferred = pd.DataFrame(preferred_rows)
         if not df_preferred.empty:
+            if (df_preferred["currency"] == "RUB").all():
+                df_preferred = df_preferred.drop(columns="currency")
             df_preferred = df_preferred.sort_values(
                 ["closing_date", "year"], ascending=False, na_position="last"
             )

@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-12-02T15:58:35.750435+00:00",
+  "entries": [
+    {
+      "ticker": "RUAL",
+      "closing_date": "2015-10-29",
+      "year": 2015,
+      "period_type": "half year",
+      "original_currency": "USD",
+      "original_amount": "0.01645493026",
+      "accepted_raw_amounts": [
+        "0.01645",
+        "0.01645493026"
+      ],
+      "dividend_value": "1.074768579369134",
+      "output_currency": "RUB",
+      "fx_policy": "CBR_record_date",
+      "rate": "65.3159",
+      "rate_date": "2015-10-29",
+      "rate_url": "https://www.cbr.ru/scripts/XML_daily.asp?date_req=29/10/2015",
+      "rate_path": "metadata/fx/cbr-2015-10-29.xml",
+      "rate_sha256": "04b0b1f20cea724a9ea6eb127f17715e02e36a6ec98621595049d75b66cb8b53",
+      "amount_basis": "original_per_share",
+      "reviewed_at": "2026-12-02",
+      "sources": [
+        {
+          "path": "artifacts\\rual-20261202\\history.html",
+          "url": "https://www.rusal.ru/investors/information-for-shareholders/dividend/",
+          "sha256": "a378439cfe4e2517312c04480bdfeede173ff27c2f981ecd8334dcc788026c69"
+        },
+        {
+          "path": "artifacts\\rual-20261202\\2015.pdf",
+          "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/BWR/8888/01/FCBWR092524_20160429.pdf",
+          "sha256": "7761dccb9880735df8d23a6b5d6a57d027e6b98c0b6d3d3e488af668385eb04c"
+        },
+        {
+          "path": "artifacts\\rual-20261202\\2016.pdf",
+          "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2017/0428/ltn20170428229.pdf",
+          "sha256": "4b7fa9df946b5d21c45115f12d2d943b08f0b833fb8d4f86e1a2065663e0d998"
+        },
+        {
+          "path": "artifacts\\rual-20261202\\2017.pdf",
+          "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2018/0427/ltn20180427141.pdf",
+          "sha256": "339b1739c25315c30bcff0136a10fac14976c7c9b7b68321ffd03c2ffea72f39"
+        },
+        {
+          "path": "artifacts\\rual-20261202\\2022.pdf",
+          "url": "https://www.hkex.com.hk/-/media/HKEX-Market/Services/Circulars-and-Notices/Participant-and-Members-Circulars/HKSCC/2022/ce_HKSCC_NOM_277_2022.pdf",
+          "sha256": "08483c6c3a482cbfe25d31fd9ef9cafe5093358e416e68730ff420629424eab2"
+        }
+      ]
+    },
+    {
+      "ticker": "RUAL",
+      "closing_date": "2016-10-03",
+      "year": 2016,
+      "period_type": "half year",
+      "original_currency": "USD",
+      "original_amount": "0.01645",
+      "accepted_raw_amounts": [
+        "0.01645"
+      ],
+      "dividend_value": "1.042864200",
+      "output_currency": "RUB",
+      "fx_policy": "CBR_record_date",
+      "rate": "63.3960",
+      "rate_date": "2016-10-01",
+      "rate_url": "https://www.cbr.ru/scripts/XML_daily.asp?date_req=03/10/2016",
+      "rate_path": "metadata/fx/cbr-2016-10-03.xml",
+      "rate_sha256": "4e206fd9aba8cd38ae38fcd981e4da0e07143e7a9b02fc083f20829efd534dfa",
+      "amount_basis": "original_per_share",
+      "reviewed_at": "2026-12-02",
+      "sources": [
+        {
+          "path": "artifacts\\rual-20261202\\history.html",
+          "url": "https://www.rusal.ru/investors/information-for-shareholders/dividend/",
+          "sha256": "a378439cfe4e2517312c04480bdfeede173ff27c2f981ecd8334dcc788026c69"
+        },
+        {
+          "path": "artifacts\\rual-20261202\\2015.pdf",
+          "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/BWR/8888/01/FCBWR092524_20160429.pdf",
+          "sha256": "7761dccb9880735df8d23a6b5d6a57d027e6b98c0b6d3d3e488af668385eb04c"
+        },
+        {
+          "path": "artifacts\\rual-20261202\\2016.pdf",
+          "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2017/0428/ltn20170428229.pdf",
+          "sha256": "4b7fa9df946b5d21c45115f12d2d943b08f0b833fb8d4f86e1a2065663e0d998"
+        },
+        {
+          "path": "artifacts\\rual-20261202\\2017.pdf",
+          "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2018/0427/ltn20180427141.pdf",
+          "sha256": "339b1739c25315c30bcff0136a10fac14976c7c9b7b68321ffd03c2ffea72f39"
+        },
+        {
+          "path": "artifacts\\rual-20261202\\2022.pdf",
+          "url": "https://www.hkex.com.hk/-/media/HKEX-Market/Services/Circulars-and-Notices/Participant-and-Members-Circulars/HKSCC/2022/ce_HKSCC_NOM_277_2022.pdf",
+          "sha256": "08483c6c3a482cbfe25d31fd9ef9cafe5093358e416e68730ff420629424eab2"
+        }
+      ]
+    },
+    {
+      "ticker": "RUAL",
+      "closing_date": "2017-09-08",
+      "year": 2017,
+      "period_type": "half year",
+      "original_currency": "USD",
+      "original_amount": "0.0197",
+      "accepted_raw_amounts": [
+        "0.0197"
+      ],
+      "dividend_value": "1.12567967",
+      "output_currency": "RUB",
+      "fx_policy": "CBR_record_date",
+      "rate": "57.1411",
+      "rate_date": "2017-09-08",
+      "rate_url": "https://www.cbr.ru/scripts/XML_daily.asp?date_req=08/09/2017",
+      "rate_path": "metadata/fx/cbr-2017-09-08.xml",
+      "rate_sha256": "f45c64837bfeae5514648802167406b5eb13fed69a213d8738b462d176d243ab",
+      "amount_basis": "original_per_share",
+      "reviewed_at": "2026-12-02",
+      "sources": [
+        {
+          "path": "artifacts\\rual-20261202\\history.html",
+          "url": "https://www.rusal.ru/investors/information-for-shareholders/dividend/",
+          "sha256": "a378439cfe4e2517312c04480bdfeede173ff27c2f981ecd8334dcc788026c69"
+        },
+        {
+          "path": "artifacts\\rual-20261202\\2015.pdf",
+          "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/BWR/8888/01/FCBWR092524_20160429.pdf",
+          "sha256": "7761dccb9880735df8d23a6b5d6a57d027e6b98c0b6d3d3e488af668385eb04c"
+        },
+        {
+          "path": "artifacts\\rual-20261202\\2016.pdf",
+          "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2017/0428/ltn20170428229.pdf",
+          "sha256": "4b7fa9df946b5d21c45115f12d2d943b08f0b833fb8d4f86e1a2065663e0d998"
+        },
+        {
+          "path": "artifacts\\rual-20261202\\2017.pdf",
+          "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2018/0427/ltn20180427141.pdf",
+          "sha256": "339b1739c25315c30bcff0136a10fac14976c7c9b7b68321ffd03c2ffea72f39"
+        },
+        {
+          "path": "artifacts\\rual-20261202\\2022.pdf",
+          "url": "https://www.hkex.com.hk/-/media/HKEX-Market/Services/Circulars-and-Notices/Participant-and-Members-Circulars/HKSCC/2022/ce_HKSCC_NOM_277_2022.pdf",
+          "sha256": "08483c6c3a482cbfe25d31fd9ef9cafe5093358e416e68730ff420629424eab2"
+        }
+      ]
+    },
+    {
+      "ticker": "RUAL",
+      "closing_date": "2022-10-20",
+      "year": 2022,
+      "period_type": "half year",
+      "original_currency": "USD",
+      "original_amount": "0.02",
+      "accepted_raw_amounts": [
+        "0.02"
+      ],
+      "dividend_value": "1.231810",
+      "output_currency": "RUB",
+      "fx_policy": "CBR_record_date",
+      "rate": "61.5905",
+      "rate_date": "2022-10-20",
+      "rate_url": "https://www.cbr.ru/scripts/XML_daily.asp?date_req=20/10/2022",
+      "rate_path": "metadata/fx/cbr-2022-10-20.xml",
+      "rate_sha256": "8575c7b78057836b6a3b172704f157f0b67a90e023246e165f24e623fc216953",
+      "amount_basis": "original_per_share",
+      "reviewed_at": "2026-12-02",
+      "sources": [
+        {
+          "path": "artifacts\\rual-20261202\\history.html",
+          "url": "https://www.rusal.ru/investors/information-for-shareholders/dividend/",
+          "sha256": "a378439cfe4e2517312c04480bdfeede173ff27c2f981ecd8334dcc788026c69"
+        },
+        {
+          "path": "artifacts\\rual-20261202\\2015.pdf",
+          "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/BWR/8888/01/FCBWR092524_20160429.pdf",
+          "sha256": "7761dccb9880735df8d23a6b5d6a57d027e6b98c0b6d3d3e488af668385eb04c"
+        },
+        {
+          "path": "artifacts\\rual-20261202\\2016.pdf",
+          "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2017/0428/ltn20170428229.pdf",
+          "sha256": "4b7fa9df946b5d21c45115f12d2d943b08f0b833fb8d4f86e1a2065663e0d998"
+        },
+        {
+          "path": "artifacts\\rual-20261202\\2017.pdf",
+          "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2018/0427/ltn20180427141.pdf",
+          "sha256": "339b1739c25315c30bcff0136a10fac14976c7c9b7b68321ffd03c2ffea72f39"
+        },
+        {
+          "path": "artifacts\\rual-20261202\\2022.pdf",
+          "url": "https://www.hkex.com.hk/-/media/HKEX-Market/Services/Circulars-and-Notices/Participant-and-Members-Circulars/HKSCC/2022/ce_HKSCC_NOM_277_2022.pdf",
+          "sha256": "08483c6c3a482cbfe25d31fd9ef9cafe5093358e416e68730ff420629424eab2"
+        }
+      ]
+    }
+  ]
+}
